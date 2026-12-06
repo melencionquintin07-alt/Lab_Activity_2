@@ -1,40 +1,57 @@
+
+
+import java.util.ArrayList;
+
 public class Main {
-    public static void main(String[] args) {
 
-        Vehicle v1 = new Vehicle("Toyota", "Corolla", 2018);
-        Vehicle v2 = new Vehicle("Ford", "Mustang", 1969);
-        Vehicle v3 = new Vehicle("Honda", "Civic", 1995);
+   
+    public static void inspect(Vehicle vehicle) {
 
-        Vehicle[] vehicles = { v1, v2, v3 };
+        vehicle.displayInfo();
 
-        System.out.println("=== Original methods and getters ===");
-        for (Vehicle v : vehicles) {
-            v.displayInfo();
-            System.out.println("Brand (getter): " + v.getBrand());
-            System.out.println("Model (getter): " + v.getModel());
-            System.out.println("Year (getter): " + v.getYear());
-            System.out.println("Age: " + v.calculateAge());
-            System.out.println("Vintage: " + v.isVintage());
-            System.out.println();
-        }
-
-        System.out.println("=== setYear tests on " + v1.getBrand() + " " + v1.getModel() + " ===");
-        boolean result = v1.setYear(2000);
-        System.out.println("setYear(2000) -> " + result + ", year = " + v1.getYear()
-                + ", age = " + v1.calculateAge() + ", vintage = " + v1.isVintage());
-
-        result = v1.setYear(1885);
-        System.out.println("setYear(1885) -> " + result + ", year = " + v1.getYear());
-
-        result = v1.setYear(2027);
-        System.out.println("setYear(2027) -> " + result + ", year = " + v1.getYear());
+        System.out.println("Age: " + vehicle.calculateAge() + " years");
+        System.out.println("Vintage: " + vehicle.isVintage());
 
         System.out.println();
-        System.out.println("=== Constructor validation ===");
-        Vehicle low = new Vehicle("Test", "TooOld", 1885);
-        System.out.println("New vehicle with year 1885 -> initial year = " + low.getYear());
-
-        Vehicle high = new Vehicle("Test", "TooNew", 2027);
-        System.out.println("New vehicle with year 2027 -> initial year = " + high.getYear());
     }
-  }
+
+    public static void main(String[] args) {
+
+        
+        System.out.println("---- Part A: One variable, many forms ----");
+
+        Vehicle ride;
+
+        ride = new car("Toyota", "Corolla", 2020, 4);
+        inspect(ride);
+
+        ride = new motorcycle("Yamaha", "Aerox", 2026, "Manual");
+        inspect(ride);
+
+        ride = new truck("Hino", "300", 2019, 6);
+        inspect(ride);
+
+
+        System.out.println("---- Part B: The garage ----");
+
+        ArrayList<Vehicle> garage = new ArrayList<>();
+
+        garage.add(new car("Toyota", "Corolla", 2020, 4));
+        garage.add(new car("BMW", "iX5", 2026, 5));
+        garage.add(new motorcycle("Yamaha", "Aerox", 2020, "Manual"));
+        garage.add(new truck("Hino", "300", 2019, 6));
+
+        for (Vehicle vehicle : garage) {
+            inspect(vehicle);
+        }
+
+
+        
+        System.out.println("---- Part C: Year validation ----");
+
+        Vehicle testVehicle =
+            new motorcycle("Test", "Prototype", 1700, "Manual");
+
+        inspect(testVehicle);
+    }
+}
